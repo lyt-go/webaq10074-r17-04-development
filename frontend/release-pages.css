@@ -15,3 +15,53 @@ button, input, textarea, select { font: inherit; }
 textarea { display: block; width: 100%; max-width: 46rem; min-height: 7rem; }
 button { margin: 0.25rem 0.5rem 0.25rem 0; padding: 0.2rem 0.6rem; }
 output, li { overflow-wrap: anywhere; }
+
+/* 同一期跨站预载额度交接 */
+.quota-create { border: 1px dashed #9fb2c6; padding: 0.75rem 1rem; margin: 0.75rem 0; }
+.quota-create legend { font-weight: 700; padding: 0 0.4rem; }
+.quota-check { display: flex; align-items: center; gap: 0.5rem; }
+.quota-check input { width: auto; }
+.quota-intro { color: #41536a; }
+.quota-issue-context { display: block; font-weight: 600; margin-block: 0.5rem; }
+.quota-cap-row { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem; }
+.quota-cap-row label { margin-block: 0; }
+.quota-cap-row input { width: 11rem; }
+.quota-imports { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.75rem; margin-block: 0.75rem; }
+.quota-imports label { margin-block: 0; }
+#quota-coordinator-status[data-tone="ok"], #site-quota-status[data-tone="ok"] { color: #1d6b3a; }
+#quota-coordinator-status[data-tone="warn"], #site-quota-status[data-tone="warn"] { color: #9a6200; }
+#quota-coordinator-status[data-tone="bad"], #site-quota-status[data-tone="bad"] { color: #a02323; }
+.quota-summary-line { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 0.75rem; }
+.quota-count { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; background: #e8eef5; border: 1px solid #c5d0db; font-size: 0.92rem; }
+.quota-count-ok { background: #e3f4e8; border-color: #9ccbae; color: #1d6b3a; font-weight: 700; }
+.quota-count-warn { background: #fdf3dd; border-color: #e3c584; color: #8a5a00; font-weight: 700; }
+.quota-count-bad { background: #fbe7e7; border-color: #e0a3a3; color: #962121; font-weight: 700; }
+.quota-review { display: grid; gap: 0.9rem; }
+.quota-card { border: 1px solid #c5d0db; border-left-width: 5px; border-radius: 6px; padding: 0.9rem 1rem; background: #fbfdff; }
+.quota-card[data-status="taken-over"] { border-left-color: #2e8b57; }
+.quota-card[data-status="accepted"], .quota-card[data-status="grant-issued"], .quota-card[data-status="received"] { border-left-color: #d9a441; }
+.quota-card[data-status="exhausted"] { border-left-color: #b33; }
+.quota-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.quota-card-head h3 { margin: 0; font-size: 1.02rem; }
+.quota-badge { padding: 0.15rem 0.7rem; border-radius: 999px; font-weight: 700; font-size: 0.92rem; border: 1px solid transparent; }
+.quota-badge-ok { background: #e3f4e8; border-color: #9ccbae; color: #1d6b3a; }
+.quota-badge-warn { background: #fdf3dd; border-color: #e3c584; color: #8a5a00; }
+.quota-badge-bad { background: #fbe7e7; border-color: #e0a3a3; color: #962121; }
+.quota-badge-muted { background: #e8eef5; border-color: #c5d0db; color: #41536a; }
+.quota-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.25rem 1rem; margin: 0.6rem 0; }
+.quota-fields div { display: flex; gap: 0.5rem; }
+.quota-fields dt { color: #64748b; min-width: 4.5rem; }
+.quota-fields dd { margin: 0; }
+.quota-detail { margin: 0.3rem 0; color: #41536a; }
+.quota-linked { margin: 0.25rem 0; font-size: 0.94rem; color: #23487a; }
+.quota-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+.quota-action-primary { font-weight: 700; }
+.quota-hint { color: #64748b; font-size: 0.92rem; }
+.quota-history { margin-top: 0.5rem; font-size: 0.9rem; }
+.quota-history ul { margin: 0.3rem 0; padding-left: 1.2rem; }
+.quota-history time { color: #64748b; margin-right: 0.4rem; }
+.quota-subsection { border-top: 1px dashed #c5d0db; padding-top: 0.75rem; margin-top: 0.9rem; }
+.quota-subsection h3 { font-size: 0.98rem; margin-bottom: 0.3rem; }
+.quota-record-list { margin: 0; padding-left: 1.1rem; }
+.quota-summary .quota-line { margin: 0.25rem 0; }
+.quota-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 0.5rem; }

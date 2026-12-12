@@ -24,6 +24,12 @@
         <label>备用说明 <select id="resource-fallback" required></select></label>
         <label>打开读者页时预载 <select id="resource-preload"><option value="">按需打开</option></select></label>
         <label>预载预算（字节） <input id="resource-budget" type="number" min="0" max="10485760" step="1" value="0" required></label>
+        <fieldset class="quota-create">
+          <legend>同一期跨站共享预载额度</legend>
+          <label class="quota-check"><input id="resource-plan-quota-shared" type="checkbox"> 这份计划纳入同一期简报的跨站共享额度</label>
+          <label>本期自动预载上限（字节，48 KiB = 49152） <input id="resource-plan-quota-cap" type="number" min="1" max="10485760" step="1" value="49152" disabled></label>
+          <label class="quota-check"><input id="resource-plan-quota-initial" type="checkbox" checked> 本站是本期首个自动预载站（持有额度，另一站凭承接凭据预载）</label>
+        </fieldset>
         <button id="resource-plan-download" disabled>下载资源计划</button>
       </form>
       <output id="resource-create-status" role="status"></output>
@@ -38,6 +44,26 @@
       <output id="resource-plan-status" role="status"></output>
       <button id="resource-confirmation-download" type="button" disabled>下载资源计划确认</button>
       <button id="resource-delivery-download" type="button" disabled>下载本站正式交件</button>
+    </section>
+    <section id="quota-console">
+      <h2>同一期简报 · 跨站预载额度交接（协调席）</h2>
+      <p class="quota-intro">同一期正式简报在各站共用一笔自动预载额度。协调席登记本期上限，受理承接申请，导入原站交回凭据后签发承接凭据；原站已收满时只出具额度用完通知，承接站只能按需阅读。</p>
+      <output id="quota-issue-context" class="quota-issue-context" role="status"></output>
+      <div class="quota-cap-row">
+        <label>本期自动预载上限（字节） <input id="quota-cap-input" type="number" min="1" max="10485760" step="1" value="49152"></label>
+        <label>本期首个预载站 <input id="quota-initial-site" type="text" maxlength="80" value="北岭"></label>
+        <button id="quota-cap-48k" type="button">设为 48 KiB</button>
+        <button id="quota-cap-save" type="button">登记本期上限</button>
+        <button id="quota-export" type="button">下载本期交接台账</button>
+      </div>
+      <div class="quota-imports">
+        <label>选入南站承接申请 <input id="quota-request-file" type="file" accept=".json,application/json"></label>
+        <label>选入原预载站交回凭据 <input id="quota-return-file" type="file" accept=".json,application/json"></label>
+        <label>选入承接站承接确认 <input id="quota-ack-file" type="file" accept=".json,application/json"></label>
+      </div>
+      <output id="quota-coordinator-status" role="status"></output>
+      <div id="quota-summary" class="quota-summary-line"></div>
+      <div id="quota-review" class="quota-review"></div>
     </section>
   </main>
   <script type="module" src="./reader-resource-planning.js"></script>

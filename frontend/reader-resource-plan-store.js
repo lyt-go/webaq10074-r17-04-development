@@ -34,15 +34,53 @@ function selectedFiles(manifest, names) {
   });
 }
 
-export function createResourcePlan(notice, manifest, site, names, preload, budget) {
+export function createResourcePlan(notice, manifest, site, names, preload, budget, quota) {
   if (manifest.version !== notice.version || manifest.buildId !== notice.buildId) {
     throw new Error('请选用本次正式简报对应的公开目录。');
   }
   return readResourcePlan(JSON.stringify({
     type: PLAN, formatVersion: 1, id: crypto.randomUUID(), site: site.trim(),
     delivery: createDelivery(notice, notice.markup), files: selectedFiles(manifest, names),
-    budget, preload,
+    budget, preload, quota: normalizeQuotaInput(quota, notice),
   }));
+}
+
+function normalizeQuotaInput(quota, notice) {
+  if (!quota || quota.enabled !== true) return undefined;
+  const capBytes = Number(quota.capBytes);
+  if (!Number.isSafeInteger(capBytes) || capBytes <= 0 || capBytes > 10 * 1024 * 1024) {
+    throw new Error('同期自动预载上限必须是 1 到 10 MiB 之间的字节数。');
+  }
+  return {
+    mode: 'shared-issue-preload', formatVersion: 1,
+    issue: { version: notice.version, buildId: notice.buildId, publishedAt: notice.publishedAt },
+    capBytes, initial: quota.initial === true,
+  };
+}
+
+function readPlanQuota(value, delivery) {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value !== 'object' || value.mode !== 'shared-issue-preload'
+      || value.formatVersion !== 1) {
+    throw new Error('资源计划的跨站预载额度安排无效。');
+  }
+  const issue = value.issue ?? {};
+  if (!/^\d+\.\d+\.\d+(?:[-+][\da-z.-]+)?$/i.test(issue.version ?? '')
+      || !HASH.test(issue.buildId ?? '')
+      || typeof issue.publishedAt !== 'string'
+      || !Number.isFinite(Date.parse(issue.publishedAt))
+      || issue.version !== delivery.version || issue.buildId !== delivery.buildId
+      || issue.publishedAt !== delivery.publishedAt) {
+    throw new Error('资源计划的共享额度不属于本次正式简报。');
+  }
+  if (!Number.isSafeInteger(value.capBytes) || value.capBytes <= 0 || value.capBytes > 10 * 1024 * 1024) {
+    throw new Error('资源计划的同期预载上限无效。');
+  }
+  return {
+    mode: 'shared-issue-preload', formatVersion: 1,
+    issue: { version: issue.version, buildId: issue.buildId, publishedAt: issue.publishedAt },
+    capBytes: value.capBytes, initial: value.initial === true,
+  };
 }
 
 export function readResourcePlan(text) {
@@ -64,9 +102,14 @@ export function readResourcePlan(text) {
   if (files[0].name === files[1].name || (item.preload !== '' && (!preloaded || preloaded.bytes > item.budget))) {
     throw new Error('说明必须互不相同，且预载说明不得超过首屏预算。');
   }
+  const delivery = readDelivery(JSON.stringify(item.delivery));
+  const quota = readPlanQuota(item.quota, delivery);
+  if (quota && item.preload !== '' && preloaded.bytes > quota.capBytes) {
+    throw new Error('预载说明超过同一期自动预载上限，不能安排共享预载。');
+  }
   return {
     type: PLAN, formatVersion: 1, id: item.id, site: item.site,
-    delivery: readDelivery(JSON.stringify(item.delivery)), files, budget: item.budget, preload: item.preload,
+    delivery, files, budget: item.budget, preload: item.preload, quota,
   };
 }
 

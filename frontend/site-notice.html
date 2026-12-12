@@ -29,6 +29,18 @@
       <pre id="site-resource-text" hidden></pre>
       <button id="site-resource-download" type="button" disabled>下载已打开的说明</button>
     </section>
+    <section id="site-quota-plan" hidden aria-labelledby="site-quota-title">
+      <h2 id="site-quota-title">同一期简报 · 预载额度交接</h2>
+      <div id="site-quota-summary" class="quota-summary" aria-live="polite"></div>
+      <div class="quota-actions">
+        <button id="site-quota-request" type="button">申请承接本期额度</button>
+        <button id="site-quota-return" type="button">交回本期预载额度</button>
+        <button id="site-quota-ack-download" type="button" disabled>下载承接完成确认</button>
+      </div>
+      <label>导入协调席签发的承接凭据 <input id="site-quota-grant-file" type="file" accept=".json,application/json"></label>
+      <label>导入协调席的额度用完通知 <input id="site-quota-exhausted-file" type="file" accept=".json,application/json"></label>
+      <output id="site-quota-status" role="status" aria-live="polite"></output>
+    </section>
   </main>
   <script type="module" src="./site-notice.js"></script>
 </body>

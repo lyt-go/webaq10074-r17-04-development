@@ -1,0 +1,215 @@
+{
+  "generatedAt": "2026-12-12T07:15:14.961Z",
+  "total": 41,
+  "passed": 41,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "两份计划均携带 48 KiB 共享额度且预载 48KiB 说明",
+      "ok": true,
+      "detail": "north={\"mode\":\"shared-issue-preload\",\"formatVersion\":1,\"issue\":{\"version\":\"3.2.0\",\"buildId\":\"76886012d7379ede767cc53a990660842753432ed01186c51700ef661802bd6f\",\"publishedAt\":\"2026-12-12T07:15:04.624Z\"},\"capBytes\":49152,\"initial\":true} south={\"mode\":\"shared-issue-preload\",\"formatVersion\":1,\"issue\":{\"version\":\"3.2.0\",\"buildId\":\"76886012d7379ede767cc53a990660842753432ed01186c51700ef661802bd6f\",\"publishedAt\":\"2026-12-12T07:15:04.624Z\"},\"capBytes\":49152,\"initial\":false}"
+    },
+    {
+      "name": "协调席把这期自动预载上限设为 48 KiB",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "两台独立接班设备均完成验收/核签/领取/启用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A1 北岭的说明请求已经开始、还没收到正文",
+      "ok": true,
+      "detail": "说明请求已开始，正在等待正文"
+    },
+    {
+      "name": "A2 夹具尚未向北岭写出说明正文",
+      "ok": true,
+      "detail": "{\"id\":1,\"url\":\"/reader-attachments/accessible.txt\",\"at\":\"2026-12-12T07:15:06.489Z\",\"remotePort\":52394,\"state\":\"started\",\"bodyBytesWritten\":0,\"bytes\":49152,\"mode\":\"hold\"}"
+    },
+    {
+      "name": "A3 等待期间南站冷开不自动下载另一份说明",
+      "ok": true,
+      "detail": "south accessible requests=0"
+    },
+    {
+      "name": "A4 南站承接申请指向同一期与 48KiB 说明",
+      "ok": true,
+      "detail": "5818fadf-e367-4216-91ec-0511c52a7602"
+    },
+    {
+      "name": "A5 协调席受理后该申请在回查中显示“等确认”",
+      "ok": true,
+      "detail": "已承接 0等确认 1额度用完·按需阅读 0交回凭据 0 份承接确认 0 份"
+    },
+    {
+      "name": "A6 等待期北岭现行指引仍显示实际启用的本站简报",
+      "ok": true,
+      "detail": "北岭 正在使用 3.2.0。"
+    },
+    {
+      "name": "A7 等待期南站现行指引仍显示实际启用的本站简报",
+      "ok": true,
+      "detail": "南站 正在使用 3.2.0。"
+    },
+    {
+      "name": "A8 等待期间读者可按需打开本站已核准说明（备用件通道）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A9 读者主动打开 48KiB 说明之前，两台设备实收说明正文合计 ≤ 48 KiB",
+      "ok": true,
+      "detail": "CDP n1=0(encoded 0) s1=0; serverBody=0"
+    },
+    {
+      "name": "A10 空缓存/不压缩口径下等待期 48KiB 正文传出量为 0",
+      "ok": true,
+      "detail": "serverBody=0"
+    },
+    {
+      "name": "B1 北岭交回凭据确认正文到达前交回、实际正文 0 字节",
+      "ok": true,
+      "detail": "{\"c\":false,\"b\":0,\"a\":true}"
+    },
+    {
+      "name": "B2 北岭页面显示请求已中止且没有取得正文",
+      "ok": true,
+      "detail": "预载请求已中止，未取得正文 | 已在说明正文到达前完成交回：预载请求已中止，核实没有传出正文；交回凭据已下载，请交协调席办理承接。"
+    },
+    {
+      "name": "B3 夹具侧北岭连接中止前写出正文为 0",
+      "ok": true,
+      "detail": "{\"id\":1,\"url\":\"/reader-attachments/accessible.txt\",\"at\":\"2026-12-12T07:15:06.489Z\",\"remotePort\":52394,\"state\":\"aborted\",\"bodyBytesWritten\":0,\"bytes\":49152,\"mode\":\"hold\"}"
+    },
+    {
+      "name": "B4 协调席凭 0 字节交回签发全额 48KiB 承接凭据给南站",
+      "ok": true,
+      "detail": "granted=49152"
+    },
+    {
+      "name": "B5 南站新冷开页面在导入凭据前仍不自动下载",
+      "ok": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "B6 南站导入承接凭据后实际预载完核准的 48 KiB 说明",
+      "ok": true,
+      "detail": "cdpBytes=49152 encoded=49152"
+    },
+    {
+      "name": "B7 南站自动生成并下载承接完成确认（实收 48KiB）",
+      "ok": true,
+      "detail": "received=49152"
+    },
+    {
+      "name": "B8 南站打开已预载说明时复用当前加载、不产生第二个请求",
+      "ok": true,
+      "detail": "requests=1"
+    },
+    {
+      "name": "B9 南站可下载核准的 48 KiB 说明且内容为夹具正文",
+      "ok": true,
+      "detail": "bytes=49152"
+    },
+    {
+      "name": "B10 协调席回查把第一次申请辨认作“已承接”",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B11 第一次交接两台设备自动预载正文合计 = 48 KiB（无 96 KiB）",
+      "ok": true,
+      "detail": "cdpSum=49152 server=49152"
+    },
+    {
+      "name": "B12 北岭交回后重开现行指引不恢复本期自动预载",
+      "ok": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "B13 北岭重新选入旧正式计划后仍不恢复本期自动预载",
+      "ok": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "B14 北岭交回后读者主动打开说明仍可办理（按需 48KiB）",
+      "ok": true,
+      "detail": "manualCdpBytes=49152"
+    },
+    {
+      "name": "C1 第二轮北岭真的收完 48 KiB",
+      "ok": true,
+      "detail": "bytes=49152"
+    },
+    {
+      "name": "C2 北岭收完后交回凭据如实记录已用 48 KiB",
+      "ok": true,
+      "detail": "completed=true bytes=49152"
+    },
+    {
+      "name": "C3 交回后北岭重开不再自动预载（关闭窗口没有把已收字节变回额度）",
+      "ok": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "C4 额度已用完时协调席出具“额度用完通知”而非承接凭据",
+      "ok": true,
+      "detail": "used=49152"
+    },
+    {
+      "name": "C5 协调席把第二轮申请辨认作“额度已用完，只能按需阅读”",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C6 南站收到用完通知后不发生自动下载",
+      "ok": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "C7 额度用完后南站仍可按需打开并下载本来核准的 48 KiB 说明",
+      "ok": true,
+      "detail": "bytes=49152"
+    },
+    {
+      "name": "C8 南站重开指引仍维持按需阅读、不自动预载",
+      "ok": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "D1 回查同一期可辨认“已承接”申请",
+      "ok": true,
+      "detail": "已承接 1等确认 1额度用完·按需阅读 1交回凭据 2 份承接确认 1 份"
+    },
+    {
+      "name": "D2 回查同一期可辨认“等确认”申请",
+      "ok": true,
+      "detail": "已承接 1等确认 1额度用完·按需阅读 1交回凭据 2 份承接确认 1 份"
+    },
+    {
+      "name": "D3 回查同一期可辨认“额度已用完，只能按需阅读”申请",
+      "ok": true,
+      "detail": "已承接 1等确认 1额度用完·按需阅读 1交回凭据 2 份承接确认 1 份"
+    },
+    {
+      "name": "D4 台账导出含三份申请且状态分别为 taken-over / exhausted / accepted",
+      "ok": true,
+      "detail": "taken-over,exhausted,accepted"
+    },
+    {
+      "name": "E1 最终核对：北岭现行指引仍是北岭实际启用的 3.2.0 且额度已交回注销",
+      "ok": true,
+      "detail": "北岭 正在使用 3.2.0。"
+    },
+    {
+      "name": "E2 最终核对：南站现行指引仍是南站实际启用的 3.2.0 且已凭承接凭据获得额度",
+      "ok": true,
+      "detail": "南站 正在使用 3.2.0。"
+    }
+  ],
+  "pageErrors": [],
+  "screenshots": []
+}
